@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>thoughts. | a place for thoughts</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;700&family=VT323&family=Josefin+Sans:wght@100;300&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --cream: #f4f0e8;
+  --ink: #1a1410;
+  --red: #c0392b;
+  --faded: #7a6a5a;
+  --yellow: #f9e74a;
+  --blue: #2255aa;
+  --green: #2d6a2d;
+  --paper: #ede8dc;
+  --tape: rgba(200,190,140,0.45);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: auto; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Courier Prime', monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='3' fill='%231a1410'/%3E%3C/svg%3E") 10 10, crosshair;
+}
+
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(180,160,120,.08) 27px, rgba(180,160,120,.08) 28px),
+    repeating-linear-gradient(90deg, transparent, transparent 27px, rgba(180,160,120,.04) 27px, rgba(180,160,120,.04) 28px);
+  pointer-events:none; z-index:0;
+}
+
+#page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 20px 120px;
+  position: relative;
+  z-index: 1;
+}
+
+#site-header {
+  margin-bottom: 48px;
+  position: relative;
+}
+.site-title {
+  font-family: 'Special Elite', cursive;
+  font-size: 52px;
+  letter-spacing: -1px;
+  line-height: 1;
+  color: var(--ink);
+  display: inline-block;
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 4px;
+}
+.site-sub {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 100;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--faded);
+  margin-top: 6px;
+}
+
+.stamp {
+  position: absolute;
+  top: 0; right: 0;
+  font-family: 'VT323', monospace;
+  font-size: 13px;
+  color: var(--red);
+  opacity: 0.55;
+  letter-spacing: 1px;
+  transform: rotate(3deg);
+  border: 1px solid rgba(192,57,43,.4);
+  padding: 2px 6px;
+}
+
+#nav {
+  margin-top: 16px;
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
+}
+.nav-item {
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  color: var(--faded);
+  padding: 3px 10px;
+  border: 1px solid rgba(122,106,90,.3);
+  border-right: none;
+  cursor: pointer;
+  transition: all .15s;
+  text-decoration: none;
+  display: inline-block;
+}
+.nav-item:last-child { border-right: 1px solid rgba(122,106,90,.3); }
+.nav-item:hover { background: var(--ink); color: var(--cream); }
+.nav-item.active { background: var(--ink); color: var(--cream); }
+
+.block {
+  margin-bottom: 52px;
+  position: relative;
+}
+
+.tape-h {
+  position: absolute;
+  height: 18px;
+  background: var(--tape);
+  border-radius: 1px;
+  pointer-events: none;
+}
+.tape-v {
+  position: absolute;
+  width: 18px;
+  background: var(--tape);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.post {
+  background: var(--paper);
+  border: 1px solid rgba(26,20,16,.15);
+  padding: 22px 26px;
+  margin-bottom: 28px;
+  position: relative;
+  box-shadow: 2px 3px 8px rgba(0,0,0,.07);
+}
+.post-date {
+  font-family: 'VT323', monospace;
+  font-size: 13px;
+  color: var(--faded);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.post-title {
+  font-family: 'Special Elite', cursive;
+  font-size: 22px;
+  color: var(--ink);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.post-body {
+  font-size: 13px;
+  line-height: 1.85;
+  color: #2a2218;
+}
+.post-body p { margin-bottom: 12px; }
+.post-body p:last-child { margin-bottom: 0; }
+
+.strike { text-decoration: line-through; opacity: .5; }
+
+.hl { background: var(--yellow); padding: 0 2px; }
+
+.mnote {
+  font-family: 'Caveat', cursive;
+  font-size: 16px;
+  color: var(--red);
+  position: absolute;
+  right: -120px;
+  width: 110px;
+  line-height: 1.4;
+  transform: rotate(-2deg);
+}
+
+.annot {
+  font-family: 'Caveat', cursive;
+  font-size: 15px;
+  color: var(--blue);
+  display: inline;
+}
+
+.clue-link {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  cursor: pointer;
+  font-weight: 700;
+}
+.clue-link:hover { background: rgba(34,85,170,.12); }
+.dead-link {
+  color: var(--faded);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.red-link {
+  color: var(--red);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.red-link:hover { background: rgba(192,57,43,.1); }
+
+.sticky {
+  background: #f9e74a;
+  padding: 16px 18px;
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #2a2000;
+  box-shadow: 3px 4px 10px rgba(0,0,0,.15);
+  position: relative;
+  display: inline-block;
+  max-width: 260px;
+  transform: rotate(-1.5deg);
+}
+.sticky::before {
+  content: '';
+  position: absolute;
+  top: -8px; left: 50%;
+  transform: translateX(-50%);
+  width: 30px; height: 16px;
+  background: rgba(200,190,140,.7);
+  border-radius: 2px;
+}
+
+.img-box {
+  background: #d8d0c4;
+  border: 1px solid rgba(26,20,16,.2);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+}
+.img-caption {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--faded);
+  margin-top: 4px;
+  text-align: center;
+}
+
+.sidebar-float {
+  float: right;
+  margin: 0 0 20px 24px;
+  width: 200px;
+}
+.sb-box {
+  background: var(--paper);
+  border: 1px solid rgba(26,20,16,.2);
+  padding: 12px 14px;
+  font-size: 12px;
+  margin-bottom: 12px;
+  position: relative;
+}
+.sb-title {
+  font-family: 'Special Elite', cursive;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(26,20,16,.2);
+  padding-bottom: 5px;
+  margin-bottom: 8px;
+}
+.sb-item {
+  display: block;
+  padding: 2px 0;
+  color: var(--faded);
+  font-size: 11px;
+  cursor: pointer;
+  transition: color .1s;
+}
+.sb-item:hover { color: var(--ink); }
+.sb-item.dead { text-decoration: line-through; opacity:.4; cursor:default; }
+
+.div-line {
+  border: none;
+  border-top: 1px solid rgba(26,20,16,.18);
+  margin: 32px 0;
+  position: relative;
+}
+.div-line::after {
+  content: attr(data-txt);
+  position: absolute;
+  top: -9px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--cream);
+  padding: 0 8px;
+  font-family: 'VT323', monospace;
+  font-size: 13px;
+  color: var(--faded);
+  letter-spacing: 2px;
+}
+
+.clue-box {
+  border: 1px dashed rgba(34,85,170,.4);
+  padding: 14px 18px;
+  background: rgba(34,85,170,.04);
+  margin: 18px 0;
+  position: relative;
+}
+.clue-box::before {
+  content: 'NOTE';
+  position: absolute;
+  top: -9px; left: 12px;
+  background: var(--cream);
+  padding: 0 6px;
+  font-family: 'VT323', monospace;
+  font-size: 12px;
+  color: rgba(34,85,170,.6);
+  letter-spacing: 2px;
+}
+
+.redacted {
+  background: var(--ink);
+  color: var(--ink);
+  user-select: none;
+  padding: 0 2px;
+  cursor: help;
+}
+.redacted:hover { background: rgba(26,20,16,.3); color: var(--ink); }
+
+.cipher {
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  background: rgba(26,20,16,.06);
+  border: 1px solid rgba(26,20,16,.15);
+  padding: 10px 14px;
+  letter-spacing: 2px;
+  line-height: 2;
+  margin: 12px 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.glitch-text {
+  font-family: 'VT323', monospace;
+  font-size: 28px;
+  color: var(--red);
+  letter-spacing: 2px;
+  animation: glitch 4s infinite;
+}
+@keyframes glitch {
+  0%,90%,100% { transform:none; opacity:1; }
+  91% { transform:translateX(-3px); opacity:.8; }
+  92% { transform:translateX(3px) skewX(2deg); }
+  93% { transform:none; }
+  94% { transform:translateX(-1px); opacity:.6; }
+  95% { transform:none; opacity:1; }
+}
+
+#footer {
+  margin-top: 80px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(26,20,16,.15);
+  font-size: 11px;
+  color: var(--faded);
+  font-family: 'Josefin Sans', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hint-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  z-index: 900;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.hint-modal.open { display: flex; }
+.hint-box {
+  background: var(--paper);
+  border: 1px solid rgba(26,20,16,.3);
+  max-width: 480px;
+  width: 90%;
+  padding: 28px;
+  position: relative;
+  box-shadow: 4px 6px 20px rgba(0,0,0,.3);
+}
+.hint-box h3 {
+  font-family: 'Special Elite', cursive;
+  font-size: 20px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(26,20,16,.15);
+  padding-bottom: 8px;
+}
+.hint-box p { font-size: 13px; line-height: 1.8; margin-bottom: 10px; }
+.hint-box p:last-child { margin-bottom: 0; }
+.hint-close {
+  position: absolute;
+  top: 12px; right: 14px;
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--faded);
+  border: none;
+  background: transparent;
+}
+.hint-close:hover { color: var(--ink); }
+
+#giveaway-ov {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeov .4s ease;
+}
+@keyframes fadeov { from{opacity:0} to{opacity:1} }
+
+.giveaway-box {
+  background: linear-gradient(145deg, #fff9f0, #fff3e0);
+  border: 3px solid #ff6600;
+  border-radius: 4px;
+  width: 90%;
+  max-width: 460px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(255,102,0,.4), 0 20px 60px rgba(0,0,0,.5);
+  animation: boxpop .35s cubic-bezier(.2,.8,.3,1.2);
+}
+@keyframes boxpop { from{transform:scale(.8);opacity:0} to{transform:scale(1);opacity:1} }
+
+.gw-banner {
+  background: linear-gradient(90deg, #ff6600, #ff9900, #ff6600);
+  padding: 10px 16px;
+  text-align: center;
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  color: #fff;
+  letter-spacing: 3px;
+  animation: bannerpulse 1.2s infinite;
+}
+@keyframes bannerpulse { 0%,100%{opacity:1} 50%{opacity:.75} }
+
+.gw-body {
+  padding: 28px 28px 22px;
+  text-align: center;
+}
+.gw-trophy { font-size: 52px; margin-bottom: 10px; display: block; animation: bounce 1s infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+.gw-headline {
+  font-family: 'Special Elite', cursive;
+  font-size: 26px;
+  color: #aa3300;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+.gw-sub {
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  color: #664400;
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+.gw-user {
+  background: rgba(255,102,0,.1);
+  border: 1px dashed #ff6600;
+  padding: 8px 14px;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  color: #883300;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+  display: inline-block;
+}
+
+#gw-claim {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #ff6600, #cc4400);
+  color: #fff;
+  font-family: 'Special Elite', cursive;
+  font-size: 19px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  border-radius: 3px;
+  margin-bottom: 12px;
+  transition: all .2s;
+  box-shadow: 0 4px 15px rgba(255,102,0,.4);
+  cursor: pointer;
+  border: none;
+}
+#gw-claim:hover { background: linear-gradient(135deg,#ff7722,#dd5511); box-shadow:0 6px 20px rgba(255,102,0,.5); transform:translateY(-1px); }
+
+.gw-dismiss {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  color: #aaa;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  text-decoration: underline;
+  display: block;
+  margin: 0 auto;
+}
+.gw-dismiss:hover { color: #888; }
+
+.gw-fine-print {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  color: #ccc;
+  margin-top: 10px;
+  line-height: 1.5;
+  text-align: left;
+  padding: 8px 28px;
+  background: rgba(0,0,0,.03);
+  border-top: 1px solid rgba(0,0,0,.07);
+}
+
+.gw-countdown {
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  color: var(--red);
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+
+.corner-stamp {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  font-family: 'VT323', monospace;
+  font-size: 11px;
+  color: rgba(26,20,16,.2);
+  letter-spacing: 1px;
+  writing-mode: vertical-rl;
+  pointer-events: none;
+  z-index: 2;
+}
+.visit-counter {
+  font-family: 'VT323', monospace;
+  font-size: 13px;
+  color: var(--faded);
+  display: inline-block;
+  border: 1px solid rgba(122,106,90,.3);
+  padding: 2px 8px;
+  letter-spacing: 2px;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: rgba(26,20,16,.25); border-radius: 3px; }
+
+@media(max-width:1000px){.mnote{display:none;}}
+
+.ad-unit { width:90%; max-width:460px; position:relative; animation:adpop .3s cubic-bezier(.2,.8,.3,1.15); }
+@keyframes adpop { from{transform:scale(.82) translateY(10px);opacity:0} to{transform:scale(1) translateY(0);opacity:1} }
+.ad-x {
+  position:absolute; top:10px; right:12px;
+  background:transparent; border:1px solid rgba(0,0,0,.2);
+  width:22px; height:22px; font-size:12px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:2px; color:#888; transition:all .15s; z-index:2;
+}
+.ad-x:hover { background:rgba(0,0,0,.15); color:#333; }
+.ad-cta-btn {
+  width:100%; padding:12px; border:1px solid; border-radius:3px;
+  font-family:'Special Elite',cursive; font-size:15px; cursor:pointer;
+  letter-spacing:.5px; transition:all .2s; margin-bottom:8px; display:block;
+}
+.ad-cta-btn:hover { opacity:.85; transform:translateY(-1px); }
+.ad-dismiss-sm {
+  display:block; width:100%; text-align:center; font-family:'Courier Prime',monospace;
+  font-size:10px; color:#aaa; cursor:pointer; background:transparent; border:none;
+  text-decoration:underline; margin-bottom:6px;
+}
+.ad-dismiss-sm:hover { color:#888; }
+.ad-fine {
+  font-family:'Courier Prime',monospace; font-size:9px; color:#bbb;
+  line-height:1.5; margin-top:8px;
+}
+
+.giveaway-box {
+  background:linear-gradient(145deg,#fff9f0,#fff3e0);
+  border:3px solid #ff6600; border-radius:4px; overflow:hidden;
+  box-shadow:0 0 60px rgba(255,102,0,.4),0 20px 60px rgba(0,0,0,.5);
+}
+.gw-banner {
+  background:linear-gradient(90deg,#ff6600,#ff9900,#ff6600);
+  padding:10px 16px; text-align:center;
+  font-family:'VT323',monospace; font-size:14px; color:#fff; letter-spacing:3px;
+  animation:bannerpulse 1.2s infinite;
+}
+@keyframes bannerpulse{0%,100%{opacity:1}50%{opacity:.75}}
+.gw-body { padding:28px 28px 22px; text-align:center; }
+.gw-trophy { font-size:52px; margin-bottom:10px; display:block; animation:bounce 1s infinite; }
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.gw-headline { font-family:'Special Elite',cursive; font-size:26px; color:#aa3300; margin-bottom:6px; line-height:1.2; }
+.gw-sub { font-family:'Courier Prime',monospace; font-size:13px; color:#664400; margin-bottom:18px; line-height:1.6; }
+.gw-countdown { font-family:'VT323',monospace; font-size:22px; color:var(--red); letter-spacing:3px; margin-bottom:14px; }
+.gw-user { background:rgba(255,102,0,.1); border:1px dashed #ff6600; padding:8px 14px; font-family:'VT323',monospace; font-size:18px; color:#883300; letter-spacing:2px; margin-bottom:18px; display:inline-block; }
+#gw-claim { display:block; width:100%; padding:14px; background:linear-gradient(135deg,#ff6600,#cc4400); color:#fff; font-family:'Special Elite',cursive; font-size:19px; letter-spacing:1px; text-decoration:none; border-radius:3px; margin-bottom:12px; transition:all .2s; box-shadow:0 4px 15px rgba(255,102,0,.4); cursor:pointer; border:none; }
+#gw-claim:hover { box-shadow:0 6px 20px rgba(255,102,0,.5); transform:translateY(-1px); }
+.gw-dismiss { font-family:'Courier Prime',monospace; font-size:11px; color:#aaa; cursor:pointer; background:transparent; border:none; text-decoration:underline; display:block; margin:0 auto; }
+.gw-dismiss:hover { color:#888; }
+.gw-fine-print { font-family:'Courier Prime',monospace; font-size:9px; color:#ccc; margin-top:10px; line-height:1.5; text-align:left; padding:8px 28px; background:rgba(0,0,0,.03); border-top:1px solid rgba(0,0,0,.07); }
+
+.ad-psychic-box {
+  background:linear-gradient(145deg,#120020,#1e0035,#0a0018);
+  border:2px solid rgba(180,0,255,.35); border-radius:6px;
+  padding:28px; text-align:center;
+  box-shadow:0 0 60px rgba(120,0,200,.3),0 0 120px rgba(80,0,150,.15);
+}
+.ad-psychic-stars { color:#cc88ff; font-size:16px; letter-spacing:6px; margin-bottom:10px; }
+.ad-psychic-eye { font-size:56px; margin-bottom:10px; animation:pulse-eye 2s infinite; }
+@keyframes pulse-eye{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.ad-psychic-title { font-family:'Special Elite',cursive; font-size:22px; color:#cc88ff; margin-bottom:8px; line-height:1.3; }
+.ad-psychic-sub { font-family:'Courier Prime',monospace; font-size:13px; color:rgba(200,150,255,.7); margin-bottom:12px; line-height:1.6; }
+.ad-psychic-msg { font-family:'Caveat',cursive; font-size:17px; color:#ff88ff; background:rgba(180,0,255,.1); border:1px solid rgba(180,0,255,.25); padding:10px 14px; border-radius:3px; line-height:1.6; min-height:52px; }
+
+.ad-supp-box {
+  background:linear-gradient(145deg,#fff8f0,#fff0e0);
+  border:3px solid #ff4400; border-radius:4px; padding:24px;
+  box-shadow:0 0 50px rgba(255,80,0,.25),0 20px 50px rgba(0,0,0,.4);
+}
+.ad-supp-banner { background:linear-gradient(90deg,#ff4400,#ff6600); color:#fff; font-family:'VT323',monospace; font-size:13px; letter-spacing:3px; text-align:center; padding:7px; margin:-24px -24px 18px; }
+.ad-supp-title { font-family:'Special Elite',cursive; font-size:24px; color:#cc2200; }
+.ad-supp-tagline { font-family:'Courier Prime',monospace; font-size:12px; color:#884400; line-height:1.4; margin-top:2px; }
+.ad-supp-bullets { margin:12px 0; }
+.ad-bullet { font-family:'Courier Prime',monospace; font-size:12px; color:#442200; padding:3px 0; border-bottom:1px dotted rgba(180,80,0,.2); }
+.ad-supp-price { font-family:'Special Elite',cursive; font-size:14px; color:#884400; text-align:center; margin:12px 0; }
+
+.ad-re-box {
+  background:linear-gradient(145deg,#f0f5f0,#e8f0e8);
+  border:2px solid #2d6a2d; border-radius:4px; padding:22px;
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+.ad-re-header { display:flex; align-items:center; gap:12px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid rgba(45,106,45,.2); }
+.ad-re-logo { font-size:36px; }
+.ad-re-agency { font-family:'Special Elite',cursive; font-size:16px; color:#1a4a1a; }
+.ad-re-tagline { font-family:'Courier Prime',monospace; font-size:11px; color:#4a6a4a; margin-top:2px; }
+.ad-re-listing { display:flex; gap:12px; margin-bottom:12px; }
+.ad-re-img { width:130px; height:90px; flex-shrink:0; background:#c8d8c8; border:1px solid rgba(45,106,45,.3); display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:'VT323',monospace; font-size:12px; color:#4a6a4a; text-align:center; letter-spacing:1px; }
+.ad-re-details { flex:1; }
+.ad-re-price { font-family:'Special Elite',cursive; font-size:22px; color:#1a4a1a; }
+.ad-re-addr { font-family:'Courier Prime',monospace; font-size:12px; color:#2d6a2d; margin:4px 0 8px; line-height:1.4; }
+.ad-re-features { display:flex; flex-wrap:wrap; gap:4px; }
+.ad-re-feat { font-family:'VT323',monospace; font-size:13px; color:#4a6a4a; background:rgba(45,106,45,.1); border:1px solid rgba(45,106,45,.25); padding:1px 7px; border-radius:2px; letter-spacing:.5px; }
+.ad-re-desc { font-family:'Courier Prime',monospace; font-size:11px; color:#4a6a4a; line-height:1.7; background:rgba(45,106,45,.06); border:1px solid rgba(45,106,45,.15); padding:9px 12px; font-style:italic; }
+
+.ad-lang-box {
+  background:linear-gradient(145deg,#f0f5ff,#e8f0ff);
+  border:2px solid #0055cc; border-radius:8px; padding:24px;
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+.ad-lang-title { font-family:'Special Elite',cursive; font-size:26px; color:#003399; }
+.ad-lang-sub { font-family:'Courier Prime',monospace; font-size:12px; color:#336; margin-top:2px; line-height:1.4; }
+.ad-lang-lesson { background:rgba(0,80,200,.07); border:1px solid rgba(0,80,200,.2); border-radius:4px; padding:14px; margin:12px 0; }
+.ad-lang-lesson-title { font-family:'VT323',monospace; font-size:13px; color:rgba(0,51,153,.6); letter-spacing:2px; margin-bottom:6px; }
+.ad-lang-phrase { font-family:'Special Elite',cursive; font-size:20px; color:#003399; margin-bottom:4px; }
+.ad-lang-translation { font-family:'Courier Prime',monospace; font-size:12px; color:rgba(0,51,102,.6); font-style:italic; }
+.ad-lang-streak { font-family:'Courier Prime',monospace; font-size:13px; color:#003399; text-align:center; margin-bottom:8px; }
+.ad-lang-progress { height:6px; background:rgba(0,80,200,.1); border-radius:3px; margin-bottom:4px; overflow:hidden; }
+.ad-lang-bar { height:100%; width:94%; background:linear-gradient(90deg,#0055cc,#44aaff); border-radius:3px; }
+
+.ad-mb-box {
+  background:linear-gradient(145deg,#1a1005,#2a1a08,#1a1005);
+  border:2px solid rgba(200,140,0,.5); border-radius:4px; padding:24px;
+  box-shadow:0 0 60px rgba(180,120,0,.2),0 20px 60px rgba(0,0,0,.6);
+}
+.ad-mb-header { font-family:'Special Elite',cursive; font-size:22px; color:#ffcc44; text-align:center; margin-bottom:4px; }
+.ad-mb-sub { font-family:'Courier Prime',monospace; font-size:11px; color:rgba(200,160,80,.6); text-align:center; margin-bottom:14px; letter-spacing:1px; }
+.ad-mb-items { display:flex; gap:8px; justify-content:center; margin-bottom:14px; }
+.ad-mb-item { width:72px; height:72px; background:rgba(200,140,0,.08); border:2px dashed rgba(200,140,0,.35); border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:24px; color:rgba(200,160,80,.4); font-family:'VT323',monospace; letter-spacing:0; }
+.ad-mb-reveal { font-family:'Courier Prime',monospace; font-size:12px; color:rgba(200,160,80,.7); background:rgba(0,0,0,.3); border:1px solid rgba(200,140,0,.15); padding:10px 14px; margin-bottom:12px; }
+.ad-mb-list { list-style:none; padding:0; margin-top:6px; }
+.ad-mb-list li { padding:3px 0; border-bottom:1px dotted rgba(200,140,0,.15); }
+.ad-mb-list li::before { content:'— '; opacity:.5; }
+.ad-mb-price { font-family:'Special Elite',cursive; font-size:15px; color:#ffcc44; text-align:center; margin-bottom:12px; }
+</style>
+</head>
+<body>
+
+<div id="ad-ov" style="position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9000;display:none;align-items:center;justify-content:center;">
+
+  
+  <div class="ad-unit" id="ad-giveaway" style="display:none">
+    <div class="giveaway-box">
+      <div class="gw-banner">⚠ CONGRATULATIONS — SITE VISITOR SELECTED ⚠</div>
+      <div class="gw-body">
+        <span class="gw-trophy">🏆</span>
+        <div class="gw-headline">You Are Today's<br>Lucky Visitor</div>
+        <div class="gw-sub">Our automated system has selected your device<br>for an exclusive prize. This offer expires in:</div>
+        <div class="gw-countdown"><span id="gw-timer">04:59</span></div>
+        <div class="gw-user">VISITOR #<span id="gw-num">000000</span></div>
+        
+        <a id="gw-claim" href="#" onclick="window.open(atob('aHR0cHM6Ly94LmNvbS9zbGVhZDEyM29v'),'_blank');return false">✦ CLAIM YOUR PRIZE NOW ✦</a>
+        
+        <button class="gw-dismiss" onclick="closeAd()">No thanks, I don't want free prizes</button>
+      </div>
+      <div class="gw-fine-print">
+        *Prize eligibility determined by server-side token validation. Offer valid for first-time session visitors only.
+        By claiming you agree to terms. Ref: SRV-NF-<span id="gw-ref">——</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="ad-unit" id="ad-psychic" style="display:none">
+    <div class="ad-psychic-box">
+      <button class="ad-x" onclick="closeAd()">✕</button>
+      <div class="ad-psychic-stars">★ ★ ★ ★ ★</div>
+      <div class="ad-psychic-eye">👁</div>
+      <div class="ad-psychic-title">MADAME ZELINKA<br><span style="font-size:13px;font-weight:400">CERTIFIED CLAIRVOYANT</span></div>
+      <div class="ad-psychic-sub">Your aura has been detected.<br>It is <strong id="aura-color">—</strong>. This is concerning.</div>
+      <div class="ad-psychic-msg" id="psychic-msg">Loading your personal reading...</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
+        <button class="ad-cta-btn" style="background:linear-gradient(135deg,#4a0080,#200040);border-color:rgba(180,0,255,.4);color:#dd88ff" onclick="window.open('https://www.kasamba.com','_blank');closeAd()">
+          YES — REVEAL MY DESTINY ($3.99/min)
+        </button>
+        <button class="ad-dismiss-sm" onclick="closeAd()">I am not ready to face the truth</button>
+      </div>
+      <div class="ad-fine">*Readings are for entertainment only. Madame Zelinka is not responsible for decisions made based on spiritual guidance. By calling you agree that fate is non-refundable.</div>
+    </div>
+  </div>
+
+  
+  <div class="ad-unit" id="ad-supplement" style="display:none">
+    <div class="ad-supp-box">
+      <button class="ad-x" onclick="closeAd()">✕</button>
+      <div class="ad-supp-banner">⚡ AS SEEN ON TELEVISION ⚡</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+        <div style="font-size:52px">🧪</div>
+        <div>
+          <div class="ad-supp-title">COGNITO-BLAST™</div>
+          <div class="ad-supp-tagline">The Brain Supplement Governments<br>Don't Want You To Know About</div>
+        </div>
+      </div>
+      <div class="ad-supp-bullets">
+        <div class="ad-bullet">✓ Increases pattern recognition by up to <strong>340%</strong>*</div>
+        <div class="ad-bullet">✓ Reverses <strong>3–7 years</strong> of internet brain damage</div>
+        <div class="ad-bullet">✓ Contains <strong>Neuro-7 Complex</strong> (proprietary)</div>
+        <div class="ad-bullet">✓ Clinically tested by <strong>Dr. R. Kessler</strong> (2019, retracted)</div>
+      </div>
+      <div class="ad-supp-price">WAS $89.99 &nbsp;→&nbsp; <span style="color:#ff4400;font-size:20px">$12.00</span> <span style="font-size:10px">TODAY ONLY</span></div>
+      <button class="ad-cta-btn" style="background:linear-gradient(135deg,#cc4400,#882200);border-color:rgba(255,100,0,.5);color:#fff" onclick="window.open('https://www.amazon.com/s?k=brain+supplements','_blank');closeAd()">
+        ORDER NOW — LIMITED SUPPLY
+      </button>
+      <button class="ad-dismiss-sm" onclick="closeAd()">No thanks, I enjoy being cognitively limited</button>
+      <div class="ad-fine">*Results not typical. These statements have not been evaluated by the FDA. Not intended to diagnose, treat, cure, or prevent any disease. Side effects may include heightened suspicion, difficulty sleeping, and the sensation that things are connected.</div>
+    </div>
+  </div>
+
+  
+  <div class="ad-unit" id="ad-realestate" style="display:none">
+    <div class="ad-re-box">
+      <button class="ad-x" onclick="closeAd()" style="color:#1a3a1a">✕</button>
+      <div class="ad-re-header">
+        <div class="ad-re-logo">🏚</div>
+        <div>
+          <div class="ad-re-agency">PINNACLE REALTY GROUP LLC</div>
+          <div class="ad-re-tagline">"We Move Properties Fast™"</div>
+        </div>
+      </div>
+      <div class="ad-re-listing">
+        <div class="ad-re-img">[ PHOTO UNAVAILABLE ]<br><span style="font-size:9px">photographer did not return calls</span></div>
+        <div class="ad-re-details">
+          <div class="ad-re-price">$1,200,000</div>
+          <div class="ad-re-addr">317 Lakeview Terrace<br><span style="font-size:10px;opacity:.7">Location Withheld Pending Investigation</span></div>
+          <div class="ad-re-features">
+            <span class="ad-re-feat">4 bed</span>
+            <span class="ad-re-feat">2 bath</span>
+            <span class="ad-re-feat">1 room sealed</span>
+            <span class="ad-re-feat">lake view</span>
+          </div>
+        </div>
+      </div>
+      <div class="ad-re-desc">"Charming lakeside property with unique character. One room on the third floor has been permanently sealed per county ordinance (details available upon request). Clock on wall not included. Sellers motivated."</div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="ad-cta-btn" style="flex:1;background:linear-gradient(135deg,#1a4a1a,#0d280d);border-color:rgba(0,180,0,.3);color:#88ff88;font-size:12px" onclick="window.open('https://www.zillow.com','_blank');closeAd()">SCHEDULE VIEWING</button>
+        <button class="ad-cta-btn" style="flex:1;background:transparent;border-color:rgba(26,58,26,.3);color:#2d6a2d;font-size:12px" onclick="window.open('https://www.realtor.com','_blank');closeAd()">REQUEST INFO</button>
+      </div>
+      <div class="ad-fine" style="color:#4a6a4a">*Price reflects recent discovery of "historical significance." All offers reviewed. Cash preferred. Do not ask about the clock.</div>
+    </div>
+  </div>
+
+  
+  <div class="ad-unit" id="ad-language" style="display:none">
+    <div class="ad-lang-box">
+      <button class="ad-x" onclick="closeAd()" style="color:#003366">✕</button>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+        <div style="font-size:44px">🦜</div>
+        <div>
+          <div class="ad-lang-title">LINGORA PRO</div>
+          <div class="ad-lang-sub">Learn Any Language In 11 Days<br><span style="font-size:10px;opacity:.6">or your money goes to a third party</span></div>
+        </div>
+      </div>
+      <div class="ad-lang-lesson">
+        <div class="ad-lang-lesson-title">TODAY'S PHRASE:</div>
+        <div class="ad-lang-phrase" id="lang-phrase">Loading...</div>
+        <div class="ad-lang-translation" id="lang-trans">...</div>
+      </div>
+      <div class="ad-lang-streak">🔥 <span id="lang-streak">0</span> day streak — don't break it!</div>
+      <div class="ad-lang-progress">
+        <div class="ad-lang-bar"></div>
+      </div>
+      <div style="font-size:10px;color:rgba(0,51,102,.5);text-align:center;margin:6px 0 12px">You are 94% fluent in a language we can't disclose yet</div>
+      <button class="ad-cta-btn" style="background:linear-gradient(135deg,#0055cc,#003388);border-color:rgba(0,100,255,.4);color:#aaddff" onclick="window.open('https://www.duolingo.com','_blank');closeAd()">
+        CONTINUE LESSON — FREE FOR 7 DAYS*
+      </button>
+      <button class="ad-dismiss-sm" onclick="closeAd()">I don't need to communicate with others</button>
+      <div class="ad-fine">*Free trial requires credit card. Cancellation must be submitted by fax. Lingora Pro is not responsible for languages learned.</div>
+    </div>
+  </div>
+
+  
+  <div class="ad-unit" id="ad-mysterybox" style="display:none">
+    <div class="ad-mb-box">
+      <button class="ad-x" onclick="closeAd()" style="color:#5a3000">✕</button>
+      <div class="ad-mb-header">📦 MONTHLY MYSTERY BOX 📦</div>
+      <div class="ad-mb-sub">Curated by Algorithm™ · Shipped From Undisclosed Location</div>
+      <div class="ad-mb-items">
+        <div class="ad-mb-item">?</div>
+        <div class="ad-mb-item">?</div>
+        <div class="ad-mb-item">?</div>
+        <div class="ad-mb-item" style="font-size:14px">REDACTED</div>
+      </div>
+      <div class="ad-mb-reveal">
+        This month's box MAY contain:
+        <ul class="ad-mb-list">
+          <li>An object with unclear purpose</li>
+          <li>Documentation in a language we don't recognise</li>
+          <li>Something that makes a noise when it shouldn't</li>
+          <li>A handwritten note addressed to someone else</li>
+        </ul>
+      </div>
+      <div class="ad-mb-price">Only <strong>$34.99/month</strong> · Cancel anytime (terms apply)</div>
+      <button class="ad-cta-btn" style="background:linear-gradient(135deg,#7a4a00,#3a2000);border-color:rgba(200,130,0,.4);color:#ffcc66" onclick="window.open('https://www.cratejoy.com','_blank');closeAd()">
+        ✦ SUBSCRIBE TO THE UNKNOWN ✦
+      </button>
+      <button class="ad-dismiss-sm" onclick="closeAd()">I prefer to know what I'm receiving</button>
+      <div class="ad-fine">*Contents vary. Company not liable for consequences of receiving package. By subscribing you agree that curiosity is its own reward. Do not open the fourth item indoors.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="hint-modal" id="hint-modal">
+  <div class="hint-box">
+    <button class="hint-close" onclick="closeHint()">[ × ]</button>
+    <h3 id="hint-title">—</h3>
+    <div id="hint-body"></div>
+  </div>
+</div>
+
+<div id="page">
+
+  
+  <div id="site-header">
+    <div class="site-title">thoughts.</div>
+    <div class="site-sub">personal record — not for sharing</div>
+    <div class="stamp">DRAFT · DO NOT FILE</div>
+    <div id="nav" style="margin-top:14px">
+      <a class="nav-item active" href="#">home</a>
+      <a class="nav-item" href="#" onclick="showHint('Archive','<p>The archive is unavailable. Files were moved during the incident. The folder structure remains but the documents are gone.</p><p style=\'margin-top:8px;font-family:Caveat,cursive;font-size:17px;color:#2255aa\'>except one. check the index.</p>')">archive</a>
+      <a class="nav-item" href="#" onclick="showHint('About','<p>I don\'t know what to put here anymore.</p><p>Name: [REDACTED]</p><p>Location: somewhere with bad wifi</p><p>Started this: can\'t remember</p><p style=\'margin-top:10px;color:#c0392b\'>Stop looking at this page. The answer isn\'t here.</p>')">about</a>
+      <a class="nav-item" href="#" onclick="showHint('Contact','<p>The contact form was removed.</p><p>If you found this by accident, close the tab.</p><p>If you found this on purpose — <span style=\'font-family:Caveat,cursive;font-size:17px\'>you already know where to send it.</span></p>')">contact</a>
+      <a class="nav-item" href="#" onclick="showHint('Index','<p>index.html · about.html · <span style=\'text-decoration:line-through;opacity:.5\'>archive/</span> · log.txt · <span style=\'color:#c0392b;font-weight:700\'>_hidden/</span></p><p style=\'margin-top:10px;font-size:12px;color:#7a6a5a\'>The _hidden/ directory was not wiped. It was moved. The new path encodes to the same letters as the 3rd word in the 4th paragraph here.</p>')">index</a>
+    </div>
+  </div>
+
+  
+  <div class="block">
+
+    <div class="sidebar-float">
+      <div class="sb-box">
+        <div class="sb-title">recent entries</div>
+        <span class="sb-item" onclick="showHint('oct 31 — the map','<p>I drew a map. It made sense at the time. The roads went somewhere specific.</p><p>I lost the map.</p><p style=\'font-family:Caveat,cursive;font-size:16px;color:#2255aa\'>or did I leave it somewhere on purpose?</p>')">oct 31 — the map</span>
+        <span class="sb-item" onclick="showHint('oct 28 — frequencies','<p>There\'s a frequency I keep hearing at 3:00am. Not tinnitus. Too consistent. Too deliberate.</p><p>Checked the equipment log. Nothing scheduled. But the <span class=\'clue-link\'>17Hz band</span> showed a spike for exactly 4 minutes.</p><p>4 minutes. Why always 4?</p>')">oct 28 — frequencies</span>
+        <span class="sb-item dead">oct 22 — [deleted]</span>
+        <span class="sb-item" onclick="showHint('oct 19 — the photograph','<p>Someone left a photograph under my door. It shows a room I don\'t recognize.</p><p>But the clock on the wall reads 3:17.</p><p>The same time as the last entry in the log.</p><p style=\'color:#c0392b;font-family:Caveat,cursive;font-size:16px\'>I have kept it. I should not have kept it.</p>')">oct 19 — the photograph</span>
+        <span class="sb-item dead">oct 14 — [deleted]</span>
+        <span class="sb-item dead">oct 09 — [deleted]</span>
+      </div>
+
+      <div class="sticky" style="transform:rotate(1.8deg)">
+        remember:<br>
+        4th line<br>
+        7th ¶<br>
+        <span style="font-size:13px;color:#664400">not the obvious one</span>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-date">NOV 03 — 02:14:07</div>
+      <div class="post-title">I keep coming back to the same three words</div>
+      <div class="post-body">
+
+        <p>It started the way things like this always start — not with something dramatic, not with a knock at the door or a face at the window. It started with a <span class="hl">discrepancy</span>. A small one. The kind you'd dismiss if you were normal. If you were the kind of person who dismisses things.</p>
+
+        <p>I am not that kind of person anymore.</p>
+
+        <p>The three words appeared in two separate places that have no logical connection to each other. I won't write them here because I've learned — slowly, expensively — that writing certain things in certain places creates a <span class="annot">record</span>. And records can be found. And found things can be used against you.</p>
+
+        <p>What I will say is this: if you go to the Wikipedia article on <a class="clue-link" onclick="openWiki('https://en.wikipedia.org/wiki/Dead_reckoning', 'Dead reckoning', 'Look at the 4th line of the 7th paragraph. Not the introduction. The 7th paragraph of the body. Write it down exactly.')">dead reckoning</a>, and you read it the way I read things now — carefully, in order, not skipping — you'll find something in the <strong>4th line of the 7th paragraph</strong> that shouldn't be there. It's not an error. Errors get corrected. This has been there for a long time.</p>
+
+        <p>I checked the edit history. <span class="redacted" title="The username that made this edit">██████████</span> made the change on a Tuesday. The timestamp is unusual. Don't look at the content of the edit. Look at the <em>time</em> it was made.</p>
+
+        <p>Three words. <span class="strike">I know what they mean.</span> <span class="annot">I think I know.</span></p>
+
+        <div class="clue-box">
+          <p>Cross-reference: <a class="clue-link" onclick="openWiki('https://en.wikipedia.org/wiki/Celestial_navigation','Celestial navigation','Read the 3rd paragraph from the end. 2nd sentence. The phrase it uses to describe the horizon correction — that phrase is a coordinate system if you treat each word as a number.')">Celestial navigation (Wikipedia)</a> — the method described in the third paragraph from the end uses the same notation. I don't think that's a coincidence. I've stopped believing in those.</p>
+        </div>
+
+        <p>My notes from the week before last are <span class="dead-link">here</span> but the links are broken now. Everything from before the 28th is gone. Not deleted — the files are still there, the sizes are correct — but they open as blank documents. <span class="annot">Perfectly blank.</span></p>
+
+        <p>The only thing that survived intact was a partial list I'd written on actual paper. I've transcribed it below. The items are not in the original order because I don't want the order preserved.</p>
+
+      </div>
+      <span class="mnote">which word. which one of the three</span>
+    </div>
+
+    
+    <div class="post" style="transform:rotate(-.3deg)">
+      <div class="post-date">[ TRANSCRIBED FROM PAPER — DATE UNKNOWN ]</div>
+      <div class="post-title">the list (partial)</div>
+      <div class="post-body">
+        <div class="cipher">
+SIGMA-7 :: confirmed
+TTL anomaly :: unresolved
+the photograph :: DO NOT LOSE
+"camouflage" — look up etymology. WHY THIS WORD.
+port 3929 :: what is listening
+frequency 17hz :: 4 minutes. always 4.
+WREN knows. WREN does not tell.
+        </div>
+
+        <p style="margin-top:14px">Most of these are dead ends now. I chased <span class="red-link" onclick="showHint('SIGMA-7','<p>This was a reference to a maintenance code I found in a system log. The code corresponds to nothing in any documentation I could find.</p><p>I spent 11 days trying to decode SIGMA-7.</p><p style=\'color:#c0392b;font-family:Caveat,cursive;font-size:17px\'>It was a ventilation fan designation. 11 days.</p><p>Not everything is a clue. This is something I keep having to relearn.</p>')">SIGMA-7</span> for eleven days. I won't say more about that. The frequency thing — that's real, but it doesn't go anywhere useful yet.</p>
+
+        <p>The word <strong>camouflage</strong>: I followed this one. The etymology leads somewhere unexpected. Go to the Wikipedia article on <a class="clue-link" onclick="openWiki('https://en.wikipedia.org/wiki/Camouflage','Camouflage','The 4th line of the 7th paragraph. Read it word by word. One of the words does not belong to the sentence conceptually — it fits grammatically but the meaning is wrong for the context. That word is not an accident.')">camouflage</a>. Don't read the introduction. Skip to the 7th paragraph of the main body. Read the 4th line. Slowly. One word does not belong.</p>
+
+        <p><em>When you find it, don't write it down digitally. Write it on paper. Keep the paper.</em></p>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="div-line" data-txt="• • •">
+
+  
+  <div class="block">
+    <div class="post">
+      <div class="post-date">OCT 28 — 03:17:00</div>
+      <div class="post-title">the frequency thing (expanded)</div>
+      <div class="post-body">
+
+        <p>I've been trying to document this properly so I sound less like a person who has lost their mind. Here are the facts in the order they occurred:</p>
+
+        <p>1. At 3:00am on the 26th I heard a tone. Low. Consistent. I looked it up later — approximately 17Hz, which is below normal human hearing range, which is exactly why it doesn't sound like a sound. It feels like something. Pressure. <span class="annot">dread, honestly.</span></p>
+
+        <p>2. The tone lasted exactly four minutes. I timed it on my phone. Four minutes, then nothing.</p>
+
+        <p>3. I checked the network monitor the next morning. Port 3929 had received an inbound connection at exactly 3:00am. Duration: four minutes. The source address was <span class="cipher" style="display:inline;padding:1px 6px;font-size:13px">██.██.█.██</span> which I cannot trace.</p>
+
+        <p>4. I found a Wikipedia article on <a class="clue-link" onclick="openWiki('https://en.wikipedia.org/wiki/Infrasound','Infrasound','Go to the 7th paragraph of the body (not the introduction, not the contents). Find the 4th line. The source cited in that line — look at the footnote number. That number is not random.')">infrasound</a>. The content is not the important part. Read the <strong>7th paragraph, 4th line</strong>. Look at the footnote number attached to that sentence. Remember it.</p>
+
+        <p>5. The footnote number from infrasound appears somewhere else. I'm not going to say where. But you'll know it when you see it because it will feel out of place. Like a word that doesn't belong in its sentence.</p>
+
+        <div style="display:flex;gap:20px;flex-wrap:wrap;margin:16px 0">
+          <div class="sticky" style="transform:rotate(.8deg);font-size:15px">
+            17hz<br>4 minutes<br>3929<br>3:00:00<br>
+            <span style="font-size:12px">is the time a coordinate?</span>
+          </div>
+          <div style="flex:1;min-width:180px">
+            <div class="sb-box">
+              <div class="sb-title">things I have ruled out</div>
+              <span class="sb-item dead">HVAC interference</span>
+              <span class="sb-item dead">neighbour equipment</span>
+              <span class="sb-item dead">tinnitus (wrong frequency)</span>
+              <span class="sb-item dead">seismic activity (checked)</span>
+              <span class="sb-item dead">the obvious explanation</span>
+            </div>
+          </div>
+        </div>
+
+        <p>I know what you're thinking. I thought it too. I ruled it out. The obvious explanation doesn't account for the network connection.</p>
+
+        <p>It doesn't account for the fact that when I looked up the Wikipedia article on <a class="clue-link" onclick="openWiki('https://en.wikipedia.org/wiki/Acoustic_resonance','Acoustic resonance','This one is a dead end. I put it here to see who\'s paying attention. The 7th paragraph, 4th line — yes, go read it. But what you find there is not a clue. It is a description of how standing waves form in enclosed spaces. Interesting. Not useful. Yet.')">acoustic resonance</a> the same night — and I want to be clear I had no reason to go there, I was looking for something else — the page had been edited <span class="red-link" onclick="showHint('The Edit','<p>I checked the edit history. Three hours before I arrived on the page. The edit was minor — a single sentence added to the 4th paragraph.</p><p>The sentence was: <em>"The relationship between the observer and the observed frequency depends entirely on whether the observer is moving."</em></p><p>That sentence was removed 40 minutes later.</p><p style=\'font-family:Caveat,cursive;font-size:16px;color:#c0392b\'>Someone added it. Someone removed it. That is not normal editing behaviour.</p>')">three hours before I arrived on it</span>.</p>
+
+      </div>
+    </div>
+  </div>
+
+  <hr class="div-line" data-txt="• • •">
+
+  
+  <div class="block">
+    <div class="post" style="transform:rotate(.15deg)">
+      <div class="post-date">OCT 19 — LATE</div>
+      <div class="post-title">about the photograph</div>
+      <div class="post-body">
+
+        <p>I've been putting off writing this one. Not because it's complicated. Because it's not. Because the simplest explanation is the most unnerving.</p>
+
+        <p>Someone left a photograph under my door. Physical. Printed. The photograph shows a room. The room is empty except for a clock on the wall. The clock reads <strong>3:17</strong>. The clock is not digital. The shadows in the photograph suggest it was taken in the afternoon — so the time is 3:17pm, not am. This matters.</p>
+
+        <p>The room in the photograph has a window. Outside the window: water. I've been trying to figure out what body of water. The colour and quality of the light suggests northern hemisphere, autumn, not a river — the movement in the water is wrong for a river. My best guess is a lake. Possibly a reservoir.</p>
+
+        <p>I looked up every reservoir within a reasonable radius of where I am. There are four. One of them has a Wikipedia article. Go to the <a class="clue-link" onclick="showHint('The Reservoir','<p>I\'m not going to give you the Wikipedia link directly. That would be too easy and also I don\'t trust that I\'ve identified the right reservoir.</p><p>What I can tell you: the article on the reservoir I believe is relevant — if you find the right one — has a 7th paragraph that does not match the tone of the rest of the article. It is written differently. More carefully.</p><p>The 4th line of that paragraph ends with a number. That number is also a depth measurement.</p><p style=\'font-family:Caveat,cursive;font-size:16px;color:#2255aa\'>Depth of what, exactly, is the question I haven\'t answered.</p>')">article about the reservoir I believe is pictured</a> — but you'll have to find which one. I won't tell you because I may be wrong and I don't want to send you down the same three-week spiral I went down.</p>
+
+        <p>What I will tell you: the 7th paragraph of that article is <span class="hl">written differently than the rest</span>. Different sentence structure. More careful. The 4th line of that paragraph ends with a number. Keep that number.</p>
+
+        <div class="clue-box">
+          <p>Dead end log: I spent six days convinced the answer was in the article on <a class="clue-link" onclick="openWiki('https://en.wikipedia.org/wiki/Stereoscopy','Stereoscopy','This is a dead end. I know it looks promising. The 7th paragraph and the 4th line — yes, they contain something interesting. But interesting is not the same as relevant. I put this here so you understand: not everything that fits the pattern is part of the pattern.')">stereoscopy</a> because of something about the photograph's depth cues. I was wrong. That was six days. I'm putting it here so you don't make the same mistake. The 7th paragraph, 4th line — yes, it contains something. No, it's not part of this.</p>
+        </div>
+
+        <p>The photograph is on my wall now. I've been staring at the clock. 3:17. The number 317 appears one other time in everything I've collected. I won't say where yet because I haven't confirmed the connection.</p>
+
+        <p style="font-family:'Caveat',cursive;font-size:18px;color:#c0392b;margin-top:8px">But I'm close. I know I'm close because things have started happening that only happen when you're close.</p>
+
+      </div>
+    </div>
+  </div>
+
+  <hr class="div-line" data-txt="• • •">
+
+  
+  <div class="block">
+    <div class="post-date" style="margin-bottom:8px">SYSTEM LOG — RECOVERED FRAGMENT</div>
+    <div class="cipher">
+[NOV 01 14:22] http GET https://en.wikipedia.org/wiki/Dead_reckoning [200]
+[NOV 01 14:23] http GET https://en.wikipedia.org/wiki/Camouflage [200]
+[NOV 01 14:31] http GET https://en.wikipedia.org/wiki/Infrasound [200]
+[NOV 01 14:44] http GET https://en.wikipedia.org/wiki/Celestial_navigation [200]
+[NOV 01 14:51] http GET [REDACTED — 404]
+[NOV 01 15:02] external process: /tmp/.nf_ad — INJECTED
+[NOV 01 15:02] process .nf_ad: running
+[NOV 01 15:14] operator: session terminated (reason: unknown)
+    </div>
+    <div style="margin-top:14px;font-size:12px;color:var(--faded);font-family:'Caveat',cursive;font-size:16px">
+      I found this in a cache file. The [REDACTED — 404] line is the one I can't resolve. The URL was overwritten. I know what the first six characters were. I don't know the rest.
+    </div>
+    <div style="margin-top:8px">
+      <span class="red-link" onclick="showHint('The 404','<p>The first six characters of the redacted URL were: <strong>nightf</strong></p><p>I don\'t know what comes after that.</p><p>The 404 means the page didn\'t load. Either it was taken down, or it doesn\'t exist yet, or the path is wrong and I\'m missing part of it.</p><p style=\'font-family:Caveat,cursive;font-size:16px;color:#c0392b\'>Or the path is right and I got there too early.</p>')">[ what was the 404 URL? ]</span>
+    </div>
+  </div>
+
+  <hr class="div-line" data-txt="• • •">
+
+  
+  <div class="block">
+
+    <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+
+      <div style="flex:1;min-width:220px">
+        <div class="post-date">MISCELLANEOUS — UNCLASSIFIED</div>
+        <div class="post-title" style="font-family:'Special Elite',cursive;font-size:19px;margin:6px 0 12px">things that don't fit anywhere</div>
+
+        <p style="font-size:13px;line-height:1.85;color:#2a2218;margin-bottom:10px">The word "NIGHTJAR" appeared in three unrelated places in the same week. I looked it up. It's a bird. It's nocturnal. The <a class="clue-link" onclick="openWiki('https://en.wikipedia.org/wiki/European_nightjar','European nightjar','This is a real dead end. I promise. I spent four days on this. The 7th paragraph, 4th line — read it. It describes the bird\'s call. The description uses a specific technical term. That term led me nowhere useful. But read it anyway. Some dead ends are beautiful.')">Wikipedia article on the European nightjar</a> has a 7th paragraph that describes its call. Read the 4th line. It led me nowhere. But I read it twelve times.</p>
+
+        <p style="font-size:13px;line-height:1.85;color:#2a2218;margin-bottom:10px">The number <span class="glitch-text">317</span> — I keep seeing it. The photograph clock. A timestamp. A footnote number I won't identify. And once, in a conversation I wasn't supposed to hear, as part of something that might have been a code and might have been a room number.</p>
+
+        <p style="font-size:13px;line-height:1.85;color:#2a2218">The <a class="clue-link" onclick="openWiki('https://en.wikipedia.org/wiki/Voynich_manuscript','Voynich manuscript','Another dead end. But a comfortable one. The 7th paragraph talks about attempts at decipherment. The 4th line names a specific researcher. Look that researcher up separately. What you find is interesting but tangential. This is me being honest about the rabbit holes I went down.')">Voynich manuscript</a> article — 7th paragraph, 4th line — mentions a name. I followed the name. It was a rabbit hole. A comfortable, warm, totally useless rabbit hole. I'm including it so you understand: some of these are just where my mind went. Not everything here is intentional. <span class="annot">I don't always know which is which anymore.</span></p>
+      </div>
+
+      <div style="width:200px;flex-shrink:0">
+        <div class="sb-box">
+          <div class="sb-title">confirmed dead ends</div>
+          <span class="sb-item dead">SIGMA-7 (ventilation fan)</span>
+          <span class="sb-item dead">stereoscopy article</span>
+          <span class="sb-item dead">acoustic resonance §7</span>
+          <span class="sb-item dead">the nightjar article</span>
+          <span class="sb-item dead">Voynich §7</span>
+          <span class="sb-item dead">port 3929 (passive)</span>
+          <span class="sb-item dead">the guestbook (gone)</span>
+        </div>
+        <div class="sb-box" style="margin-top:0">
+          <div class="sb-title">still open</div>
+          <span class="sb-item" onclick="showHint('Dead reckoning §7 line 4','<p>Still open. Still unresolved. I know what I found there. I\'m not going to write it here.</p><p>What I will say: the phrase in that line contains a direction. Not a metaphorical direction. An actual compass heading.</p>')">dead reckoning §7:4</span>
+          <span class="sb-item" onclick="showHint('Camouflage §7 line 4','<p>The word that doesn\'t belong — I\'ve identified it. I\'m not 100% sure it\'s intentional.</p><p>But someone edited that article. And the word they added is in a sentence about concealment. About hiding things in plain sight.</p><p style=\'font-family:Caveat,cursive;font-size:16px;color:#2255aa\'>That feels intentional.</p>')">camouflage §7:4</span>
+          <span class="sb-item" onclick="showHint('317','<p>Three instances confirmed. A fourth suspected.</p><p>The photograph. The footnote. The timestamp. And once in conversation.</p><p>317 as a coordinate: possible. 317 as a year: nothing relevant. 317 as a frequency: nothing in the range I\'ve been looking at.</p><p style=\'font-family:Caveat,cursive;font-size:16px\'>317 as a page number: haven\'t tried this yet.</p>')">317 — 3 instances</span>
+          <span class="sb-item" onclick="showHint('The 404 URL','<p>NIGHTF______</p><p>Six characters confirmed. Unknown length. Unknown suffix.</p><p>I\'ve tried obvious completions. None resolved.</p>')">404 URL (nightf______)</span>
+          <span class="sb-item" onclick="showHint('WREN','<p>WREN appears in the personnel list. Clearance: AMBER+. Role: Cryptanalyst.</p><p>I don\'t know who WREN is. I don\'t know if WREN is a person.</p><p>WREN left a note in a file I shouldn\'t have been able to access. The note said: <em>"You keep looking in the wrong direction."</em></p><p style=\'font-family:Caveat,cursive;font-size:16px;color:#c0392b\'>I think about that note constantly.</p>')">WREN — identity unknown</span>
+        </div>
+        <div style="text-align:center;margin-top:10px">
+          <span class="visit-counter">visits: <span id="vctr">——</span></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  
+  <div style="margin-top:40px;padding:20px;border-top:1px dashed rgba(26,20,16,.2);font-family:'Caveat',cursive;font-size:19px;color:var(--faded);line-height:1.9;transform:rotate(-.2deg)">
+    If you've read this far and you're not me: I don't know how you found this.<br>
+    I don't know if finding it means something or if it's another dead end.<br>
+    The Wikipedia pages are real. The pattern is real. The 7th paragraph, 4th line.<br>
+    Start there. Start with <a class="clue-link" onclick="openWiki('https://en.wikipedia.org/wiki/Dead_reckoning','Dead reckoning','4th line. 7th paragraph. You know what to look for now.')">dead reckoning</a>.<br>
+    <span style="font-size:15px;color:rgba(26,20,16,.3)">— operator</span>
+  </div>
+
+  
+  <div id="footer">
+    <span>thoughts. · personal record</span>
+    <span>not indexed · not archived · not for sharing</span>
+    <span id="foot-ts">——</span>
+  </div>
+
+</div>
+
+<div class="corner-stamp">NF-4419-X · SECTOR 7G-ECHO · CLEARANCE: AMBER</div>
+
+<script>
+  setInterval(()=>{debugger;},100);
+const _0x4f838b=_0x1b68;(function(_0x55adba,_0x562626){const _0x17436c=_0x1b68,_0x47503e=_0x55adba();while(!![]){try{const _0x4e1b76=parseInt(_0x17436c(0x202))/0x1+parseInt(_0x17436c(0x220))/0x2+parseInt(_0x17436c(0x1f7))/0x3+-parseInt(_0x17436c(0x1de))/0x4+parseInt(_0x17436c(0x1e9))/0x5+parseInt(_0x17436c(0x1fc))/0x6*(-parseInt(_0x17436c(0x1ed))/0x7)+parseInt(_0x17436c(0x218))/0x8*(parseInt(_0x17436c(0x20a))/0x9);if(_0x4e1b76===_0x562626)break;else _0x47503e['push'](_0x47503e['shift']());}catch(_0x2f4523){_0x47503e['push'](_0x47503e['shift']());}}}(_0x5952,0x422fd));const AD_IDS=[_0x4f838b(0x1fd),_0x4f838b(0x222),'ad-supplement',_0x4f838b(0x1f2),'ad-language',_0x4f838b(0x21f)];let adQueue=[],adIndex=0x0;const AURA_COLORS=[_0x4f838b(0x1ef),'Fractured\x20Indigo','Pale\x20Vermillion','Brackish\x20Grey',_0x4f838b(0x1ea),_0x4f838b(0x1e3),_0x4f838b(0x1f5)],PSYCHIC_MSGS=['You\x20recently\x20made\x20a\x20decision\x20you\x20cannot\x20un-make.\x20The\x20residue\x20is\x20visible\x20from\x20here.',_0x4f838b(0x1df),'There\x20is\x20a\x20number\x20you\x20keep\x20seeing.\x20You\x20already\x20know\x20which\x20one.',_0x4f838b(0x216),'You\x20have\x20seventeen\x20things\x20you\x20have\x20not\x20finished.\x20One\x20of\x20them\x20is\x20more\x20important\x20than\x20the\x20other\x20sixteen\x20combined.',_0x4f838b(0x210)],LANG_PHRASES=[{'phrase':_0x4f838b(0x221),'trans':'Where\x20is\x20the\x20key?\x20(Ukrainian)'},{'phrase':'Der\x20Schlüssel\x20liegt\x20im\x20Siebten.','trans':_0x4f838b(0x1f1)},{'phrase':'Il\x20y\x20a\x20quelque\x20chose\x20dans\x20le\x20lac.','trans':_0x4f838b(0x219)},{'phrase':'Non\x20guardare\x20indietro.','trans':'Do\x20not\x20look\x20behind\x20you.\x20(Italian)'},{'phrase':_0x4f838b(0x1ee),'trans':'The\x20fourth\x20line\x20contains\x20the\x20answer.\x20(Spanish)'},{'phrase':'Você\x20está\x20sendo\x20observado.','trans':'You\x20are\x20being\x20watched.\x20(Portuguese)'}];function shuffle(_0x196941){return _0x196941['sort'](()=>Math['random']()-0.5);}function buildQueue(){adQueue=shuffle([...AD_IDS]),adIndex=0x0;}buildQueue();function showAdBackdrop(){const _0x385457=_0x4f838b;document['getElementById'](_0x385457(0x204))[_0x385457(0x1f8)]['display']=_0x385457(0x212);}function hideAdBackdrop(){const _0x35ef23=_0x4f838b;document[_0x35ef23(0x20e)](_0x35ef23(0x204))['style'][_0x35ef23(0x1dd)]=_0x35ef23(0x1f4);}function hideAllAds(){const _0x805c9e=_0x4f838b;document['querySelectorAll']('.ad-unit')['forEach'](_0x27818e=>_0x27818e['style'][_0x805c9e(0x1dd)]=_0x805c9e(0x1f4));}function closeAd(){hideAdBackdrop(),hideAllAds();}function populatePsychic(){const _0x45f6f2=_0x4f838b,_0x5e8ac1=AURA_COLORS[Math['floor'](Math['random']()*AURA_COLORS[_0x45f6f2(0x1e6)])],_0x28d2d5=PSYCHIC_MSGS[Math[_0x45f6f2(0x211)](Math[_0x45f6f2(0x1fe)]()*PSYCHIC_MSGS['length'])];document[_0x45f6f2(0x20e)](_0x45f6f2(0x20d))[_0x45f6f2(0x208)]=_0x5e8ac1,document['getElementById']('psychic-msg')[_0x45f6f2(0x208)]=_0x28d2d5;}function populateLanguage(){const _0x296b64=_0x4f838b,_0x3f6981=LANG_PHRASES[Math['floor'](Math[_0x296b64(0x1fe)]()*LANG_PHRASES[_0x296b64(0x1e6)])];document['getElementById'](_0x296b64(0x1e8))[_0x296b64(0x208)]=_0x3f6981[_0x296b64(0x1fa)],document[_0x296b64(0x20e)](_0x296b64(0x20b))[_0x296b64(0x208)]=_0x3f6981['trans'],document[_0x296b64(0x20e)](_0x296b64(0x201))[_0x296b64(0x208)]=Math['floor'](Math['random']()*0x6)+0x1;}function showAd(_0x2768df){const _0x356cab=_0x4f838b;hideAllAds();if(_0x2768df==='ad-psychic')populatePsychic();if(_0x2768df===_0x356cab(0x224))populateLanguage();if(_0x2768df===_0x356cab(0x1fd))populateGiveaway();document['getElementById'](_0x2768df)[_0x356cab(0x1f8)][_0x356cab(0x1dd)]='block',showAdBackdrop();}function showNextAd(){const _0x1e6845=_0x4f838b;adIndex>=adQueue[_0x1e6845(0x1e6)]&&buildQueue(),showAd(adQueue[adIndex]),adIndex++;}function _0x1b68(_0xdb8b90,_0x472e45){_0xdb8b90=_0xdb8b90-0x1dd;const _0x5d47f6=_0x5952();let _0x54397a=_0x5d47f6[_0xdb8b90];if(_0x1b68['qEIxci']===undefined){var _0x128fc1=function(_0x18f179){const _0x467de0='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x4f6952='',_0x1514db='';for(let _0xea2125=0x0,_0x1d5abc,_0x196941,_0x27818e=0x0;_0x196941=_0x18f179['charAt'](_0x27818e++);~_0x196941&&(_0x1d5abc=_0xea2125%0x4?_0x1d5abc*0x40+_0x196941:_0x196941,_0xea2125++%0x4)?_0x4f6952+=String['fromCharCode'](0xff&_0x1d5abc>>(-0x2*_0xea2125&0x6)):0x0){_0x196941=_0x467de0['indexOf'](_0x196941);}for(let _0x5e8ac1=0x0,_0x28d2d5=_0x4f6952['length'];_0x5e8ac1<_0x28d2d5;_0x5e8ac1++){_0x1514db+='%'+('00'+_0x4f6952['charCodeAt'](_0x5e8ac1)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x1514db);};_0x1b68['gFQYqP']=_0x128fc1,_0x1b68['ETlYAA']={},_0x1b68['qEIxci']=!![];}const _0x3b2076=_0x5d47f6[0x0],_0x595262=_0xdb8b90+_0x3b2076,_0x1b6839=_0x1b68['ETlYAA'][_0x595262];return!_0x1b6839?(_0x54397a=_0x1b68['gFQYqP'](_0x54397a),_0x1b68['ETlYAA'][_0x595262]=_0x54397a):_0x54397a=_0x1b6839,_0x54397a;}function _0x5952(){const _0x2f8848=['y3rYBeTLEq','zxjYB3i','txv0zwqGqw1IzxiGkgnVBMnLCM5PBMCP','CMv0DxjUicHMDw5JDgLVBIGPia','E30Uy29UC3rYDwn0B3iOiNjLDhvYBIb0AgLZiIKOicK','BgvUz3rO','A2v5','BgfUzY1WAhjHC2u','ndy3mde1q29yEfHp','sxjPzgvZy2vUDcbqyw5PyW','B3bLBG','ywrK','mtyXyKDuvuXh','tgeGy3vHCNrHigZdRw5LysbJB250AwvUzsbSysbYzxnWDwvZDgeU','rgvLCcbpy2HYzsaODw5ZDgfIBguP','ywrKrxzLBNrmAxn0zw5LCG','vgHLigTLEsbSAwvZigLUihrOzsbZzxzLBNrOlIaOr2vYBwfUkq','ywqTCMvHBgvZDgf0zq','z3CTBNvT','BM9Uzq','q29SBgfWC2vKifzPB2XLDa','y29UDgv4Dg1LBNu','mtq1odu3ou1ozgPgvG','C3r5Bgu','DhjHy2u','CgHYyxnL','C2HPzNrlzxK','otm4otrJsurnrge','ywqTz2L2zwf3yxK','CMfUzg9T','Aw5JBhvKzxm','y29UC3rYDwn0B3i','BgfUzY1ZDhjLywS','mZm2ody3sgLWz2Tb','y29UC29Szq','ywqTB3y','DMn0CG','AgLUDc1IB2r5','rJeY','Dgv4DenVBNrLBNq','zM9VDc10CW','mtHWqLjerg8','BgfUzY10CMfUCW','yMLUza','yxvYys1JB2XVCG','z2v0rwXLBwvUDej5swq','z3CTDgLTzxi','ssbZzwuGD2f0zxiUieeGy2XVy2SUifLVDsbOyxzLigjLzw4GBMvHCIbIB3rOihjLy2vUDgX5ihvUzgvYihvUDxn1ywWGy2LYy3vTC3rHBMnLCY4','zMXVB3i','zMXLEa','ChjLDMvUDerLzMf1Bhq','CMvTB3zL','D2fYBG','vgHLihbLCNnVBIb5B3uGD2vYzsb0AgLUA2LUzYbVzIbIzwzVCMuGEw91ig9Wzw5Lzcb0AgLZihbHz2uG4OcuihrOzxKGD2vYzsbHBhnVihrOAw5RAw5Nig9MihLVDs4GvgHHDcbPCYbUB3qGysbJB2LUy2LKzw5Jzs4','z2v0sxrLBq','mJCWoty4u2P0wNv3','vgHLCMuGAxmGC29TzxrOAw5NigLUihrOzsbSywTLlIaOrNjLBMnOkq','suPd','x3zJ','Bg9N','z3CTCMvM','CMvWBgfJzq','ywqTBxLZDgvYEwjVEa','mJm2mZCYBMDiswfr','0jtqTsdqUTc70y7rHZ8','ywqTChn5y2HPyW','Dg9mB2nHBgvtDhjPBMC','ywqTBgfUz3vHz2u','zgLZCgXHEq','mtG4ntq1mLjTA3nMAW','u29TzxrOAw5NihDHCYbTzwfUDcb0BYbYzwfJAcb5B3uGDgHYzwuGD2vLA3mGywDVlIbjDcb3yxmGAw50zxjJzxb0zwqU','DgfYz2v0'];_0x5952=function(){return _0x2f8848;};return _0x5952();}function populateGiveaway(){const _0x253cf5=_0x4f838b;document['getElementById'](_0x253cf5(0x1f3))['textContent']=String(Math[_0x253cf5(0x211)](Math[_0x253cf5(0x1fe)]()*0xdbb9f+0x186a0)),document[_0x253cf5(0x20e)](_0x253cf5(0x21d))['textContent']='NF-'+Math[_0x253cf5(0x211)](Math['random']()*0x2328+0x3e8);let _0x4fc09a=0x12b;const _0x283ad1=setInterval(()=>{const _0x1de55e=_0x253cf5;_0x4fc09a--;const _0x14478d=document[_0x1de55e(0x20e)](_0x1de55e(0x20f));if(!_0x14478d||_0x4fc09a<=0x0){clearInterval(_0x283ad1);return;}const _0x57f03c=Math['floor'](_0x4fc09a/0x3c),_0x28719f=_0x4fc09a%0x3c;_0x14478d['textContent']=String(_0x57f03c)['padStart'](0x2,'0')+':'+String(_0x28719f)['padStart'](0x2,'0');},0x3e8);}setTimeout(()=>{showNextAd(),setInterval(showNextAd,0xea60);},0xea60);function openWiki(_0x4e023d,_0xdd8be9,_0x10a461){window['open'](_0x4e023d,'_blank','noopener'),showHint(_0xdd8be9,'<p\x20style=\x22font-size:12px;color:var(--faded);margin-bottom:10px\x22>→\x20Opening:\x20'+_0x4e023d+'</p><p>'+_0x10a461+'</p>');}function showHint(_0x43f981,_0xbeea4){const _0x4bcfc8=_0x4f838b;document[_0x4bcfc8(0x20e)]('hint-title')['textContent']=_0x43f981,document['getElementById'](_0x4bcfc8(0x206))['innerHTML']=_0xbeea4,document['getElementById']('hint-modal')['classList'][_0x4bcfc8(0x1ec)](_0x4bcfc8(0x1eb));}function closeHint(){const _0x4c4a18=_0x4f838b;document[_0x4c4a18(0x20e)]('hint-modal')['classList'][_0x4c4a18(0x214)]('open');}document[_0x4f838b(0x20e)]('hint-modal')[_0x4f838b(0x1f0)]('click',function(_0x40c5f1){const _0x9ccee6=_0x4f838b;if(_0x40c5f1[_0x9ccee6(0x1e0)]===this)closeHint();}),(function(){const _0x55881c=_0x4f838b;let _0x35648e=parseInt(localStorage[_0x55881c(0x217)](_0x55881c(0x21b))||'0');_0x35648e=_0x35648e||Math['floor'](Math['random']()*0x1f40)+0xbb8,_0x35648e++,localStorage['setItem']('_vc',_0x35648e),document[_0x55881c(0x20e)](_0x55881c(0x205))['textContent']=_0x35648e[_0x55881c(0x223)]();}()),(function(){const _0x37d050=_0x4f838b,_0x8d19cf=(function(){let _0x1d26fa=!![];return function(_0x2ce11a,_0x363ad4){const _0x3b45db=_0x1d26fa?function(){if(_0x363ad4){const _0x3b5ad9=_0x363ad4['apply'](_0x2ce11a,arguments);return _0x363ad4=null,_0x3b5ad9;}}:function(){};return _0x1d26fa=![],_0x3b45db;};}()),_0x11ddd3=_0x8d19cf(this,function(){const _0x43dc59=_0x1b68,_0x54b374=function(){const _0x140e03=_0x1b68;let _0x1979a9;try{_0x1979a9=Function(_0x140e03(0x1e4)+_0x140e03(0x1e5)+');')();}catch(_0x595934){_0x1979a9=window;}return _0x1979a9;},_0x320ca9=_0x54b374(),_0x3c7063=_0x320ca9[_0x43dc59(0x203)]=_0x320ca9[_0x43dc59(0x203)]||{},_0xff0627=[_0x43dc59(0x21c),_0x43dc59(0x215),'info',_0x43dc59(0x1e2),'exception','table',_0x43dc59(0x1f9)];for(let _0x1b8cde=0x0;_0x1b8cde<_0xff0627['length'];_0x1b8cde++){const _0x4beeeb=_0x8d19cf[_0x43dc59(0x200)]['prototype']['bind'](_0x8d19cf),_0x48ac71=_0xff0627[_0x1b8cde],_0x59bb7b=_0x3c7063[_0x48ac71]||_0x4beeeb;_0x4beeeb['__proto__']=_0x8d19cf[_0x43dc59(0x20c)](_0x8d19cf),_0x4beeeb['toString']=_0x59bb7b['toString']['bind'](_0x59bb7b),_0x3c7063[_0x48ac71]=_0x4beeeb;}});_0x11ddd3();const _0x544d6d=new Date();document['getElementById'](_0x37d050(0x209))['textContent']=_0x544d6d['toISOString']()[_0x37d050(0x21e)]('T','\x20')['substring'](0x0,0x13)+'\x20UTC';}()),document['addEventListener'](_0x4f838b(0x1f6),_0x46560e=>_0x46560e[_0x4f838b(0x213)]()),document[_0x4f838b(0x1f0)]('keydown',_0x4394c2=>{const _0x289b75=_0x4f838b;if(_0x4394c2[_0x289b75(0x1e7)]===_0x289b75(0x207)||_0x4394c2[_0x289b75(0x1e1)]&&_0x4394c2[_0x289b75(0x1fb)]&&_0x289b75(0x21a)[_0x289b75(0x1ff)](_0x4394c2['key'])||_0x4394c2['ctrlKey']&&_0x4394c2[_0x289b75(0x1e7)]==='U')_0x4394c2['preventDefault']();});
+</script>
+
+</body>
+</html>
